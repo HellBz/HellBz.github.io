@@ -50,7 +50,7 @@ fetch('https://api.github.com/users/HellBz/repos?per_page=100&sort=updated')
   document.getElementById('stat').textContent='('+rs.length+')';
   rs.sort((a,b)=>(b.stargazers_count-a.stargazers_count)||(b.size-a.size));
   for(const r of rs){
-    if(r.name==='HellBz.github.io')continue;
+    if(r.fork||r.name==='HellBz.github.io')continue;
     const a=document.createElement('a');a.className='r';a.href=r.html_url;
     a.innerHTML=`<b>${r.name}</b>
       <p>${r.description||''}</p>
