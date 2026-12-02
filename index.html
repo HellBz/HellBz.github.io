@@ -47,10 +47,10 @@ h1{color:var(--ac);font-size:24px;margin:0}
 fetch('https://api.github.com/users/HellBz/repos?per_page=100&sort=updated')
 .then(r=>r.json()).then(rs=>{
   const g=document.getElementById('repos');g.innerHTML='';
-  document.getElementById('stat').textContent='('+rs.length+')';
-  rs.sort((a,b)=>(b.stargazers_count-a.stargazers_count)||(b.size-a.size));
-  for(const r of rs){
-    if(r.fork||r.name==='HellBz.github.io')continue;
+  const own=rs.filter(r=>!r.fork&&r.name!=='HellBz.github.io');
+  document.getElementById('stat').textContent='('+own.length+')';
+  own.sort((a,b)=>(b.stargazers_count-a.stargazers_count)||(b.size-a.size));
+  for(const r of own){
     const a=document.createElement('a');a.className='r';a.href=r.html_url;
     a.innerHTML=`<b>${r.name}</b>
       <p>${r.description||''}</p>
