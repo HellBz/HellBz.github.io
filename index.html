@@ -1,18 +1,63 @@
-<!doctype html><html><head><meta charset="utf-8">
-<title>HellBz</title><meta name="viewport" content="width=device-width">
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<title>HellBz — 3D-Printing, Programming, Streaming</title>
+<meta name="viewport" content="width=device-width">
 <style>
-html,body{margin:0;background:#101418;color:#cfd8e3;font:15px/1.6 monospace}
-h1{color:#e8a04a;padding:16px 20px 4px;margin:0;font-size:22px}
-.c{margin:12px 20px;padding:14px 16px;background:#1a222c;
-   border:1px solid #2a3542;border-radius:6px;display:block;
-   color:#cfd8e3;text-decoration:none}
-.c:hover{border-color:#e8a04a}
-.c b{color:#e8a04a}.c span{color:#8b99a7;font-size:12px;display:block;margin-top:4px}
+:root{--ac:#e8a04a;--bg:#101418;--tx:#cfd8e3;--dim:#8b99a7;--card:#1a222c;--bd:#2a3542}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 monospace}
+a{color:#9fc4e8}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+h1{color:var(--ac);font-size:24px;margin:0}
+.tag{color:var(--dim);font-size:13px;margin-bottom:18px}
+.social{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.social a{background:var(--card);border:1px solid var(--bd);border-radius:5px;
+  padding:6px 12px;text-decoration:none;color:var(--tx);font-size:13px}
+.social a:hover{border-color:var(--ac);color:var(--ac)}
+.sect{color:var(--ac);font-weight:700;margin:18px 0 8px}
+#repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.r{background:var(--card);border:1px solid var(--bd);border-radius:6px;
+  padding:12px 14px;text-decoration:none;color:var(--tx);display:block}
+.r:hover{border-color:var(--ac)}
+.r b{color:var(--ac);font-size:14px}
+.r p{margin:6px 0 4px;font-size:12px;color:var(--tx);min-height:2.4em}
+.r .meta{font-size:11px;color:var(--dim)}
+.r .lang{color:#9fc4e8}
+#stat{color:var(--dim);font-size:12px;margin-top:6px}
 </style></head><body>
+<div class="wrap">
 <h1>HellBz</h1>
-<a class="c" href="https://hellbz.github.io/scum-map-tool/">
+<div class="tag">3d-printing &middot; programming &middot; streaming</div>
+<div class="social">
+<a href="https://hellbz.de">hellbz.de</a>
+<a href="https://github.com/HellBz">github</a>
+<a href="https://hellbz.github.io/scum-map-tool/">scum karte</a>
+<!-- weitere links: twitch/youtube/discord -> hier ergaenzen -->
+</div>
+
+<div class="sect">featured</div>
+<a class="r" href="https://hellbz.github.io/scum-map-tool/" style="grid-column:1/-1">
 <b>SCUM Insel-Karte — 17 cm/px</b>
-<span>komplette spiel-welt als screenshot-mosaik &middot; ~89.000 px &middot; 25 sektoren mit zoom-ansicht &amp; download</span></a>
-<a class="c" href="https://github.com/HellBz">
-<b>github.com/HellBz</b><span>alle repositories</span></a>
-</body></html>
+<p>komplette spiel-welt als screenshot-mosaik, ~89.000 px breit,
+25 sektoren mit zoom-ansicht + full-res download</p>
+<span class="meta">python &middot; gdal &middot; release map-v1 ~3gb</span></a>
+
+<div class="sect">github-repositories <span id="stat"></span></div>
+<div id="repos">lade…</div>
+</div>
+<script>
+fetch('https://api.github.com/users/HellBz/repos?per_page=100&sort=updated')
+.then(r=>r.json()).then(rs=>{
+  const g=document.getElementById('repos');g.innerHTML='';
+  document.getElementById('stat').textContent='('+rs.length+')';
+  rs.sort((a,b)=>(b.stargazers_count-a.stargazers_count)||(b.size-a.size));
+  for(const r of rs){
+    if(r.name==='HellBz.github.io')continue;
+    const a=document.createElement('a');a.className='r';a.href=r.html_url;
+    a.innerHTML=`<b>${r.name}</b>
+      <p>${r.description||''}</p>
+      <span class="meta">${r.language?`<span class="lang">${r.language}</span> &middot; `:''}
+      ★${r.stargazers_count} &middot; upd ${r.updated_at.slice(0,10)}</span>`;
+    g.append(a);
+  }
+}).catch(()=>{document.getElementById('repos').textContent=
+  'github-api nicht erreichbar — siehe github.com/HellBz'});
+</script></body></html>
